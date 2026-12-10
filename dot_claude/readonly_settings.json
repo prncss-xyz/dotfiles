@@ -22,6 +22,7 @@
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true
   },
+  "remoteControlAtStartup": true,
   "skipDangerousModePermissionPrompt": true,
   "permissions": {
     "defaultMode": "auto"

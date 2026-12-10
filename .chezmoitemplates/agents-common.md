@@ -14,6 +14,10 @@ When adding new code or tests makes existing code or tests redundant, remove the
 
 Never set yourself or any AI agent as the author or co-author of a commit. Use the user's configured Git identity and do not add AI attribution trailers.
 
+## Branches
+
+Never create a git branch or worktree unless explicitly asked to. Work on the current branch, even when it is the default branch.
+
 ## Tool Output
 
 Preprocess verbose tool output before returning it to the model. Keep raw logs and reports in /tmp. Return compact summaries, relevant failures, and changes from the baseline. Perform counting, filtering, source mapping, fingerprint comparison, and mutation-status comparison in code. Inspect raw output only to resolve a specific uncertainty. For long-running tools, emit brief progress summaries at most once per minute.
