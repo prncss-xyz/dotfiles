@@ -132,7 +132,7 @@ bindsym $mod+i mode lumino
 bindsym Print exec grim
 bindsym $mod+s exec grim
 bindsym $mod+d exec fuzzel
-bindsym $mod+p exec PASSWORD_STORE_DIR=$HOME/Personal/pass/ tessen
+bindsym $mod+p exec tessen
 bindsym $mod+y exec firefox
 bindsym $mod+e exec neovide
 
