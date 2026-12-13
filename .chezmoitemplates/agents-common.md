@@ -1,5 +1,7 @@
 ## Coding Style
 
+Before changing any code in a repository, read its `CODING_STANDARDS.md` if one exists, and follow it.
+
 Prefer coding assertions over defensive programming.
 
 Except for JSDoc comments, never write comments unless explicitly asked to.
