@@ -29,7 +29,9 @@ abbr gstp git stash pop
 abbr gsts git stash show --text
 abbr grhh git reset --hard HEAD
 abbr gch git checkout HEAD --
-abbr mm LANG=C.UTF-8 ssh prncss@crotte
+abbr mmc LANG=C.UTF-8 ssh prncss@crotte
+abbr mml LANG=C.UTF-8 ssh pixel-9-pro
+abbr mmp LANG=C.UTF-8 ssh pixel-9-pro
 abbr ytx yt-dlp -x --no-playlist
 abbr yta 'yt-dlp -x --output "%(autonumber)02d %(title)s.%(ext)s"'
 abbr cdp cd $HOME/projects/
