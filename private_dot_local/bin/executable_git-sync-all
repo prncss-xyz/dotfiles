@@ -4,7 +4,7 @@ REPOS=(
   "$HOME/projects/notes/main/"
   "$HOME/projects/nvim/main/"
   "$HOME/projects/dotfiles/"
-  "$HOME/Personal/pass"
+  "$HOME/.password-store/"
 )
 
 for repo in "${REPOS[@]}"; do

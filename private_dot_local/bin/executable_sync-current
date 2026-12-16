@@ -1,0 +1,71 @@
+#!/bin/sh
+set -eu
+
+if_remote=false
+if [ "${1-}" = --if-remote ]; then
+  if_remote=true
+  shift
+fi
+[ "$#" -le 1 ] || {
+  printf '%s\n' 'Usage: sync-current [--if-remote] [remote]' >&2
+  exit 1
+}
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+branch=$(git symbolic-ref --short HEAD)
+if [ "$#" -eq 1 ]; then
+  remote=$1
+  remote_ref=refs/heads/$branch
+elif remote=$(git config --get "branch.$branch.remote"); then
+  remote_ref=$(git config --get "branch.$branch.merge")
+elif git remote get-url origin >/dev/null 2>&1; then
+  remote=origin
+  remote_ref=refs/heads/$branch
+else
+  ! "$if_remote" || exit 0
+  printf 'No upstream configured for %s and no origin remote. Pass a remote.\n' "$branch" >&2
+  exit 1
+fi
+[ "$remote" != . ] || {
+  ! "$if_remote" || exit 0
+  printf 'Upstream of %s is a local branch\n' "$branch" >&2
+  exit 1
+}
+git remote get-url "$remote" >/dev/null
+[ -z "$(git status --porcelain)" ] || {
+  printf 'Worktree must be clean: %s\n' "$root" >&2
+  exit 1
+}
+git_dir=$(git rev-parse --absolute-git-dir)
+original=$(git rev-parse HEAD)
+
+abort() {
+  git merge --abort 2>/dev/null || git reset --hard "$original"
+  exit 1
+}
+
+if [ -n "$(git ls-remote "$remote" "$remote_ref")" ]; then
+  printf 'Merging %s %s into %s\n' "$remote" "$remote_ref" "$branch"
+  git fetch "$remote" "$remote_ref"
+  fetched=$(git rev-parse FETCH_HEAD)
+  if git merge --ff --no-edit FETCH_HEAD; then
+    :
+  else
+    [ -n "$(git diff --name-only --diff-filter=U)" ] || abort
+    printf '%s\n' 'Merge conflicts detected. Calling headless Codex to resolve them; this may take a while.' >&2
+    common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+    codex exec --sandbox workspace-write --cd "$root" --add-dir "$git_dir" --add-dir "$common_dir" \
+      "Resolve all conflicts in the ongoing merge of $remote $remote_ref into $branch, preserving the intended changes from both sides. Stage the resolved files. Do not commit, abort the merge, reset, rebase, push, or change branches or worktrees. The script will commit the merge. If you cannot resolve a conflict, stop and report failure." || abort
+    [ -z "$(git diff --name-only --diff-filter=U)" ] || abort
+    [ "$(git symbolic-ref --short HEAD)" = "$branch" ] || abort
+    [ "$(git rev-parse HEAD)" = "$original" ] || abort
+    git rev-parse --quiet --verify MERGE_HEAD >/dev/null || abort
+    git commit --no-edit || abort
+  fi
+  [ -z "$(git status --porcelain)" ]
+  git merge-base --is-ancestor "$fetched" HEAD
+  git merge-base --is-ancestor "$original" HEAD
+else
+  printf '%s %s does not exist yet\n' "$remote" "$remote_ref"
+fi
+git push "$remote" "HEAD:$remote_ref"

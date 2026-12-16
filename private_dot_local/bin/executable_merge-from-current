@@ -93,4 +93,8 @@ if [ -n "$remote" ] && [ "$remote" != . ]; then
 fi
 git -C "$root" worktree remove "$source"
 git -C "$root" branch -D -- "$branch"
+(
+  cd "$root"
+  sync-current --if-remote
+)
 git -C "$root" rev-parse HEAD
