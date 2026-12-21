@@ -12,6 +12,8 @@
       "write_file({{ .chezmoi.homeDir }}/.bun/install)",
       "write_file({{ .chezmoi.homeDir }}/.cache/uv)",
       "write_file({{ .chezmoi.homeDir }}/.local/share/uv/tools)",
+      "command(git commit)",
+      "command(git tag)",
       "read_url(github.com)",
       "read_url(githubusercontent.com)",
       "read_url(npmjs.org)",
