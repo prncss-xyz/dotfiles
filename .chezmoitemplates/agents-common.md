@@ -1,3 +1,7 @@
+## Artifacts Directory
+
+A project's artifacts directory is `~/projects/notes/main/dev/artifacts/<project>`, where `<project>` is the directory directly under `~/projects` that holds the repository (e.g. `dev` for `~/projects/dev/main`).
+
 ## Coding Style
 
 Before changing any code in a repository, read its `CODING_STANDARDS.md` if one exists, and follow it.
