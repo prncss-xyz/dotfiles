@@ -27,7 +27,34 @@
   "remoteControlAtStartup": true,
   "skipDangerousModePermissionPrompt": true,
   "permissions": {
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "~/projects/notes/main/dev/artifacts",
+      "~/projects/skills/main"
+    ],
+    "deny": [
+      "Read(~/.password-store/**)",
+      "Edit(~/.password-store/**)"
+    ]
   },
-  "theme": "auto"
+  "theme": "auto",
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "allowWrite": [
+        "~/.local/share/pnpm",
+        "~/.local/state/pnpm",
+        "~/.local/state/nvim",
+        "~/.cache/pnpm",
+        "~/.bun/install",
+        "~/.cache/uv",
+        "~/.local/share/uv/tools"
+      ],
+      "denyRead": [
+        "~/.password-store"
+      ]
+    }
+  }
 }

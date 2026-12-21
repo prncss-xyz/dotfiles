@@ -1,0 +1,79 @@
+#!/bin/sh
+
+dry_run=false
+while [ $# -gt 0 ]; do
+	case $1 in
+		-n|--dry-run) dry_run=true ;;
+		*)
+			printf 'usage: %s [-n|--dry-run]\n' "$(basename "$0")" >&2
+			exit 2
+			;;
+	esac
+	shift
+done
+
+root=$HOME/projects
+seen=
+status=0
+
+clean_repo() {
+	common=$1
+	if git --git-dir="$common" rev-parse --verify -q refs/heads/main >/dev/null; then
+		default=main
+	elif git --git-dir="$common" rev-parse --verify -q refs/heads/master >/dev/null; then
+		default=master
+	else
+		return 0
+	fi
+	default_hash=$(git --git-dir="$common" rev-parse "refs/heads/$default")
+
+	git --git-dir="$common" worktree list --porcelain | {
+		rc=0
+		path= head= branch= bare=false
+		while :; do
+			IFS= read -r line
+			eof=$?
+			case $line in
+				'worktree '*) path=${line#worktree } ;;
+				'HEAD '*) head=${line#HEAD } ;;
+				'branch '*) branch=${line#branch refs/heads/} ;;
+				bare) bare=true ;;
+				'')
+					if [ -n "$path" ] && [ "$bare" = false ] &&
+						[ -n "$branch" ] && [ "$branch" != main ] && [ "$branch" != master ] &&
+						[ "$head" = "$default_hash" ]; then
+						if [ "$dry_run" = true ]; then
+							printf 'would remove %s [%s]\n' "$path" "$branch"
+						elif result=$(git --git-dir="$common" worktree remove "$path" 2>&1) &&
+							result=$(git --git-dir="$common" branch -D "$branch" 2>&1); then
+							printf 'removed %s [%s]\n' "$path" "$branch"
+						else
+							printf 'error: %s: %s\n' "$path" "$result" >&2
+							rc=1
+						fi
+					fi
+					path= head= branch= bare=false
+					;;
+			esac
+			[ "$eof" -eq 0 ] || break
+		done
+		exit "$rc"
+	}
+}
+
+for dir in "$root"/* "$root"/*/*; do
+	[ -e "$dir/.git" ] || continue
+	common=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || continue
+	case "
+$seen
+" in
+		*"
+$common
+"*) continue ;;
+	esac
+	seen="$seen
+$common"
+	clean_repo "$common" || status=1
+done
+
+exit "$status"

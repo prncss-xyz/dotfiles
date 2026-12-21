@@ -1,0 +1,45 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "allow": [
+      "write_file({{ .chezmoi.homeDir }}/projects/notes/main/dev/artifacts)",
+      "write_file({{ .chezmoi.homeDir }}/projects/skills/main)",
+      "write_file({{ .chezmoi.homeDir }}/.local/share/pnpm)",
+      "write_file({{ .chezmoi.homeDir }}/.local/state/pnpm)",
+      "write_file({{ .chezmoi.homeDir }}/.local/state/nvim)",
+      "write_file({{ .chezmoi.homeDir }}/.cache/pnpm)",
+      "write_file({{ .chezmoi.homeDir }}/.bun/install)",
+      "write_file({{ .chezmoi.homeDir }}/.cache/uv)",
+      "write_file({{ .chezmoi.homeDir }}/.local/share/uv/tools)",
+      "read_url(github.com)",
+      "read_url(githubusercontent.com)",
+      "read_url(npmjs.org)",
+      "read_url(pypi.org)",
+      "read_url(pythonhosted.org)",
+      {{- range concat (glob (joinPath .chezmoi.homeDir "projects/*/.git")) (glob (joinPath .chezmoi.homeDir "projects/*/*/.git")) }}
+      {{ printf "write_file(%s)" . | toJson }},
+{{- end }}
+      "mcp(*)"
+    ],
+    "deny": [
+      "mcp(git/git_diff_unstaged)",
+      "read_file({{ .chezmoi.homeDir }}/.password-store)"
+    ]
+  },
+  "statusLine": {
+    "type": "",
+    "command": "",
+    "enabled": true
+  },
+  "toolPermission": "proceed-in-sandbox",
+  "trustedWorkspaces": [
+    "{{ .chezmoi.homeDir }}/projects/funtoyz/scopes",
+    "{{ .chezmoi.homeDir }}/projects/dotfiles",
+    "{{ .chezmoi.homeDir }}/projects/nvim",
+    "{{ .chezmoi.homeDir }}/projects/storybook",
+    "{{ .chezmoi.homeDir }}/projects/notes",
+    "{{ .chezmoi.homeDir }}/projects/timer-demo",
+    "{{ .chezmoi.homeDir }}/projects/nvim/main"
+  ]
+}

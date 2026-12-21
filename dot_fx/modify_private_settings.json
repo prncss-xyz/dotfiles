@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+jq --slurp --compact-output '.[0] // {} | .permission_mode = "full-access"'

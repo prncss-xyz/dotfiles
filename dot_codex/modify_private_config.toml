@@ -2,13 +2,37 @@
 set -eu
 
 uv run --no-project --with tomlkit python -c '
+import os
 import sys
 import tomlkit
 
+home = os.path.expanduser("~")
 config = tomlkit.parse(sys.stdin.read())
 config["model"] = "gpt-6.1-sol"
 config.pop("service_tier", None)
 config.setdefault("agents", tomlkit.table())["max_concurrent_threads_per_session"] = 20
+config["approval_policy"] = "never"
+config["default_permissions"] = "sandbox"
+filesystem = tomlkit.table()
+for path in [
+    "projects/notes/main/dev/artifacts",
+    "projects/skills/main",
+    ".local/share/pnpm",
+    ".local/state/pnpm",
+    ".local/state/nvim",
+    ".cache/pnpm",
+    ".bun/install",
+    ".cache/uv",
+    ".local/share/uv/tools",
+]:
+    filesystem[os.path.join(home, path)] = "write"
+filesystem[os.path.join(home, ".password-store")] = "deny"
+filesystem[":workspace_roots"] = {".": "write", ".git": "write"}
+profile = tomlkit.table()
+profile["extends"] = ":workspace"
+profile["filesystem"] = filesystem
+profile["network"] = {"enabled": True}
+config["permissions"] = {"sandbox": profile}
 servers = tomlkit.parse("""
 [mcp_servers.git]
 command = "uvx"
@@ -46,5 +70,6 @@ code_mode_host = true
 mcp_oauth_refresh_coordination = true
 """)
 config["mcp_servers"] = servers["mcp_servers"]
+config.setdefault("features", tomlkit.table()).update(servers["features"])
 sys.stdout.write(tomlkit.dumps(config))
 '
