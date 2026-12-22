@@ -20,6 +20,8 @@ When adding new code or tests makes existing code or tests redundant, remove the
 
 Never set yourself or any AI agent as the author or co-author of a commit. Use the user's configured Git identity and do not add AI attribution trailers.
 
+Run `git commit` and `git tag` as standalone commands, never chained with other commands (`&&`, `;`, pipes). The sandbox exempts them only when the command starts with them, and GPG signing fails inside the sandbox.
+
 ## Branches
 
 Never create a git branch or worktree unless explicitly asked to. Work on the current branch, even when it is the default branch.
