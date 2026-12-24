@@ -1,7 +1,13 @@
 export SCARF_ANALYTICS=false
 export GODEBUG=netdns=cgo
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
-export GPG_TTY=$(tty)
+case ${GPG_TTY-} in
+    'not a tty') unset GPG_TTY ;;
+esac
+if [ -t 0 ]; then
+    export GPG_TTY=$(tty)
+    gpg-connect-agent updatestartuptty /bye > /dev/null
+fi
 export RIPGREP_CONFIG_PATH=$HOME/.config/rg/config
 export CLAUDE_CONFIG_DIR="$HOME/.claude"
 export HOSTNAME=$(hostname)
@@ -31,5 +37,3 @@ export HOSTED=HOSTED
 export BROWSER-termux-open-url
 export PERSONAL="$HOME/storage/shared/Personal"
 {{ end -}}
-
-gpg-connect-agent updatestartuptty /bye > /dev/null

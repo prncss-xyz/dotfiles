@@ -37,6 +37,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 msgfile=$scratch/message
 hooklog=$scratch/hook.log
+commit_trace=$scratch/commit.json
 git_dir=$(git -C "$root" rev-parse --absolute-git-dir)
 common_dir=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
 printf '%s\n' "$message" >"$msgfile"
@@ -61,10 +62,22 @@ if git -C "$root" diff --cached --quiet; then
   printf '%s\n' 'No changes to merge.'
   exit 0
 fi
-if git -C "$root" commit -F "$msgfile" >"$hooklog" 2>&1; then
+if GIT_TRACE2_EVENT="$commit_trace" git -C "$root" commit -F "$msgfile" >"$hooklog" 2>&1; then
   cat "$hooklog"
 else
+  commit_status=$?
   cat "$hooklog" >&2
+  if ! jq -e -s '
+    .[0].sid as $sid |
+    [.[] | select(.sid == $sid)] as $events |
+    any($events[];
+      .event == "child_start" and .child_class == "hook" and
+      (.child_id as $id |
+        any($events[]; .event == "child_exit" and .child_id == $id and .code != 0)))
+  ' "$commit_trace" >/dev/null; then
+    printf '%s\n' 'Commit failed outside a hook. Staged changes preserved; resolve the error and retry the commit.' >&2
+    exit "$commit_status"
+  fi
   printf '%s\n' 'Commit failed. Calling headless Claude to fix hook errors; this may take a while.' >&2
   if (cd "$root" && claude -p --permission-mode acceptEdits --allowedTools Bash --add-dir "$git_dir" --add-dir "$common_dir" --add-dir "$scratch" -- \
     "The merge commit failed. Read the output in $hooklog and fix the reported hook errors. The proposed commit message is in $msgfile; edit it if needed. Make only the changes necessary to pass the hooks, preserve the staged changes, and stage any code fixes. Do not disable or bypass hooks or checks, commit, reset, rebase, push, or change branches or worktrees. The script will retry the commit. If you cannot fix the failure, stop and report failure.") &&
