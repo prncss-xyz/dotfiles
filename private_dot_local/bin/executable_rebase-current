@@ -1,10 +1,32 @@
 #!/bin/sh
 set -eu
 
-[ "$#" -le 1 ] || {
-  printf '%s\n' 'Usage: rebase-current [target-branch]' >&2
+usage() {
+  printf '%s\n' 'Usage: rebase-current [--harness claude|codex] [target-branch]' >&2
   exit 1
 }
+
+harness=claude
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    --harness)
+      [ "$#" -ge 2 ] || usage
+      harness=$2
+      shift 2
+      ;;
+    --harness=*)
+      harness=${1#*=}
+      shift
+      ;;
+    -*) usage ;;
+    *) break ;;
+  esac
+done
+[ "$#" -le 1 ] || usage
+case $harness in
+  claude | codex) ;;
+  *) usage ;;
+esac
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 branch=$(git symbolic-ref --short HEAD)
@@ -29,17 +51,40 @@ target_commit=$(git rev-parse --verify "$target^{commit}")
   exit 1
 }
 git_dir=$(git rev-parse --absolute-git-dir)
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+
+rebase_in_progress() {
+  [ -d "$git_dir/rebase-merge" ] || [ -d "$git_dir/rebase-apply" ]
+}
+
+resolve_conflicts() {
+  prompt='Resolve all current conflicts in the ongoing rebase, preserving the intended changes from both branches. Stage the resolved files. Do not commit, continue, abort or skip the rebase, merge, reset, push, or change branches or worktrees. The script will continue the rebase. If you cannot resolve a conflict, stop and report failure.'
+  case $harness in
+    claude)
+      claude -p --permission-mode acceptEdits --allowedTools Bash --add-dir "$git_dir" --add-dir "$common_dir" -- "$prompt"
+      ;;
+    codex)
+      codex exec --sandbox workspace-write --cd "$root" --add-dir "$git_dir" --add-dir "$common_dir" "$prompt"
+      ;;
+  esac
+}
+
 printf 'Rebasing %s onto %s\n' "$branch" "$target"
 if git rebase -- "$target"; then
   :
 else
-  [ -n "$(git diff --name-only --diff-filter=U)" ] || exit 1
-  printf '%s\n' 'Rebase conflicts detected. Calling headless Codex to resolve them; this may take a while.' >&2
-  common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
-  codex exec --sandbox workspace-write --cd "$root" --add-dir "$git_dir" --add-dir "$common_dir" \
-    'Resolve all conflicts in the ongoing rebase, preserving the intended changes from both branches. Stage resolved files and run GIT_EDITOR=true git rebase --continue, resolving further conflicts until the rebase finishes. Do not abort or skip commits, merge, squash, push, or delete branches or worktrees. If you cannot resolve a conflict, stop and report failure.' || exit 1
+  rebase_in_progress || exit 1
+  while rebase_in_progress; do
+    [ -n "$(git diff --name-only --diff-filter=U)" ] || exit 1
+    printf 'Rebase conflicts detected. Calling headless %s to resolve them; this may take a while.\n' "$harness" >&2
+    step=$(git rev-parse HEAD)
+    resolve_conflicts || exit 1
+    [ -z "$(git diff --name-only --diff-filter=U)" ] || exit 1
+    [ "$(git rev-parse HEAD)" = "$step" ] || exit 1
+    rebase_in_progress || exit 1
+    GIT_EDITOR=true git rebase --continue || :
+  done
 fi
-[ ! -d "$git_dir/rebase-merge" ] && [ ! -d "$git_dir/rebase-apply" ]
 [ -z "$(git status --porcelain)" ]
 [ "$(git symbolic-ref --short HEAD)" = "$branch" ]
 git merge-base --is-ancestor "$target_commit" HEAD

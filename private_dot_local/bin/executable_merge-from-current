@@ -1,10 +1,32 @@
 #!/bin/sh
 set -eu
 
-[ "$#" -ge 1 ] && [ "$#" -le 2 ] || {
-  printf '%s\n' 'Usage: merge-from-current <target-branch> [commit-message]' >&2
+usage() {
+  printf '%s\n' 'Usage: merge-from-current [--harness claude|codex] <target-branch> [commit-message]' >&2
   exit 1
 }
+
+harness=claude
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    --harness)
+      [ "$#" -ge 2 ] || usage
+      harness=$2
+      shift 2
+      ;;
+    --harness=*)
+      harness=${1#*=}
+      shift
+      ;;
+    -*) usage ;;
+    *) break ;;
+  esac
+done
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || usage
+case $harness in
+  claude | codex) ;;
+  *) usage ;;
+esac
 current=$1
 git check-ref-format --branch "$current" >/dev/null
 source=$(git rev-parse --show-toplevel)
@@ -40,20 +62,46 @@ hooklog=$scratch/hook.log
 commit_trace=$scratch/commit.json
 git_dir=$(git -C "$root" rev-parse --absolute-git-dir)
 common_dir=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
+
+fix_message() (
+  cd "$root"
+  prompt="The commit-msg hook rejected the proposed merge commit message. Read the hook output in $hooklog and fix the message in $msgfile so it passes the hook. Preserve its intent. Change only that message file; do not edit repository files or hooks, bypass checks, commit, push, or change branches or worktrees. If you cannot fix it, stop and report failure."
+  case $harness in
+    claude)
+      claude -p --permission-mode acceptEdits --add-dir "$scratch" -- "$prompt"
+      ;;
+    codex)
+      codex exec --sandbox workspace-write --cd "$root" --add-dir "$scratch" "$prompt"
+      ;;
+  esac
+)
+
+fix_hook_errors() (
+  cd "$root"
+  prompt="The merge commit failed. Read the output in $hooklog and fix the reported hook errors. The proposed commit message is in $msgfile; edit it if needed. Make only the changes necessary to pass the hooks, preserve the staged changes, and stage any code fixes. Do not disable or bypass hooks or checks, commit, reset, rebase, push, or change branches or worktrees. The script will retry the commit. If you cannot fix the failure, stop and report failure."
+  case $harness in
+    claude)
+      claude -p --permission-mode acceptEdits --allowedTools Bash --add-dir "$git_dir" --add-dir "$common_dir" --add-dir "$scratch" -- "$prompt"
+      ;;
+    codex)
+      codex exec --sandbox workspace-write --cd "$root" --add-dir "$git_dir" --add-dir "$common_dir" --add-dir "$scratch" "$prompt"
+      ;;
+  esac
+)
+
 printf '%s\n' "$message" >"$msgfile"
 if git -C "$root" hook run --ignore-missing commit-msg -- "$msgfile" >"$hooklog" 2>&1; then
   cat "$hooklog"
 else
   cat "$hooklog" >&2
-  printf '%s\n' 'Commit message rejected. Calling headless Claude to fix it; this may take a while.' >&2
-  (cd "$root" && claude -p --permission-mode acceptEdits --add-dir "$scratch" -- \
-    "The commit-msg hook rejected the proposed merge commit message. Read the hook output in $hooklog and fix the message in $msgfile so it passes the hook. Preserve its intent. Change only that message file; do not edit repository files or hooks, bypass checks, commit, push, or change branches or worktrees. If you cannot fix it, stop and report failure.") || exit 1
+  printf 'Commit message rejected. Calling headless %s to fix it; this may take a while.\n' "$harness" >&2
+  fix_message || exit 1
   git -C "$root" hook run --ignore-missing commit-msg -- "$msgfile" || exit 1
 fi
 original=$(git -C "$root" rev-parse HEAD)
 (
   cd "$root"
-  rebase-current "$branch"
+  rebase-current --harness "$harness" "$branch"
 )
 [ "$(git -C "$root" symbolic-ref --short HEAD)" = "$current" ]
 git -C "$root" merge-base --is-ancestor "$branch" HEAD
@@ -78,9 +126,8 @@ else
     printf '%s\n' 'Commit failed outside a hook. Staged changes preserved; resolve the error and retry the commit.' >&2
     exit "$commit_status"
   fi
-  printf '%s\n' 'Commit failed. Calling headless Claude to fix hook errors; this may take a while.' >&2
-  if (cd "$root" && claude -p --permission-mode acceptEdits --allowedTools Bash --add-dir "$git_dir" --add-dir "$common_dir" --add-dir "$scratch" -- \
-    "The merge commit failed. Read the output in $hooklog and fix the reported hook errors. The proposed commit message is in $msgfile; edit it if needed. Make only the changes necessary to pass the hooks, preserve the staged changes, and stage any code fixes. Do not disable or bypass hooks or checks, commit, reset, rebase, push, or change branches or worktrees. The script will retry the commit. If you cannot fix the failure, stop and report failure.") &&
+  printf 'Commit failed. Calling headless %s to fix hook errors; this may take a while.\n' "$harness" >&2
+  if fix_hook_errors &&
     [ "$(git -C "$root" symbolic-ref --short HEAD)" = "$current" ] &&
     [ "$(git -C "$root" rev-parse HEAD)" = "$original" ] &&
     git -C "$root" commit -F "$msgfile"; then
@@ -108,6 +155,6 @@ git -C "$root" worktree remove "$source"
 git -C "$root" branch -D -- "$branch"
 (
   cd "$root"
-  sync-current --if-remote
+  sync-current --if-remote --harness "$harness"
 )
 git -C "$root" rev-parse HEAD

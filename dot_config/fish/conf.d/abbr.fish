@@ -19,7 +19,7 @@ abbr gba git branch --all
 abbr gs git status
 abbr gsc git switch -c
 abbr gf git fetch
-abbr gp git push
+abbr gp git push --force-with-lease
 abbr gl git pull
 abbr ggg "git add .; git commit --allow-empty-message -m ''"
 abbr gggp "git add .; git commit --allow-empty-message -m ''; git push"

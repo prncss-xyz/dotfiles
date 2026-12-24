@@ -31,10 +31,6 @@
     "additionalDirectories": [
       "~/projects/notes/main/dev/artifacts",
       "~/projects/skills/main"
-    ],
-    "deny": [
-      "Read(~/.password-store/**)",
-      "Edit(~/.password-store/**)"
     ]
   },
   "theme": "auto",
@@ -42,7 +38,7 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
-    "excludedCommands": ["git commit *", "git tag *"],
+    "excludedCommands": ["git commit *", "git tag *", "git push *"],
     "filesystem": {
       "allowWrite": [
         "~/.local/share/pnpm",
@@ -53,8 +49,9 @@
         "~/.cache/uv",
         "~/.local/share/uv/tools"
       ],
-      "denyRead": [
-        "~/.password-store"
+      "allowRead": [
+        "~/.password-store",
+        ".ssh"
       ]
     }
   }
