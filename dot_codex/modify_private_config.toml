@@ -8,7 +8,7 @@ import tomlkit
 
 home = os.path.expanduser("~")
 config = tomlkit.parse(sys.stdin.read())
-config["model"] = "gpt-6.1-sol"
+config["model"] = "gpt-6.2-sol"
 config.pop("service_tier", None)
 config.setdefault("agents", tomlkit.table())["max_concurrent_threads_per_session"] = 20
 config["approval_policy"] = "never"

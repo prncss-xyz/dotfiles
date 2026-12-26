@@ -108,9 +108,7 @@ git -C "$root" merge-base --is-ancestor "$branch" HEAD
 git -C "$root" reset --soft "$original"
 if git -C "$root" diff --cached --quiet; then
   printf '%s\n' 'No changes to merge.'
-  exit 0
-fi
-if GIT_TRACE2_EVENT="$commit_trace" git -C "$root" commit -F "$msgfile" >"$hooklog" 2>&1; then
+elif GIT_TRACE2_EVENT="$commit_trace" git -C "$root" commit -F "$msgfile" >"$hooklog" 2>&1; then
   cat "$hooklog"
 else
   commit_status=$?
@@ -153,8 +151,4 @@ if [ -n "$remote" ] && [ "$remote" != . ]; then
 fi
 git -C "$root" worktree remove "$source"
 git -C "$root" branch -D -- "$branch"
-(
-  cd "$root"
-  sync-current --if-remote --harness "$harness"
-)
 git -C "$root" rev-parse HEAD
