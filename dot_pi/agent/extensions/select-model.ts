@@ -17,22 +17,6 @@ const CURATED_MODELS: { provider: string; id: string; thinking?: ThinkingLevel }
   { provider: "openai-codex", id: "gpt-6.3-astra", thinking: "low" },
   { provider: "openai-codex", id: "gpt-6.2-sol", thinking: "low" },
   { provider: "openai-codex", id: "gpt-6-luna", thinking: "low" },
-  { provider: "opencode-go", id: "glm-5.3-flash", thinking: "low" },
-  { provider: "opencode-go", id: "mimo-v2.6-flash", thinking: "low" },
-  { provider: "opencode-go", id: "glm-5.3", thinking: "medium" },
-  { provider: "opencode-go", id: "deepseek-v4.1-flash", thinking: "low" },
-  { provider: "opencode-go", id: "deepseek-v4.1-flash", thinking: "high" },
-  { provider: "opencode-go", id: "deepseek-v4.1-flash", thinking: "medium" },
-  { provider: "openrouter", id: "inception/mercury-2", thinking: "low" },
-  { provider: "opencode-go", id: "minimax-m3", thinking: "medium" },
-  { provider: "opencode-go", id: "kimi-k3" },
-  { provider: "opencode-go", id: "qwen3.8-max" },
-  { provider: "opencode-go", id: "qwen3.8-flash" },
-  { provider: "opencode-go", id: "kimi-k2.7-code" },
-  { provider: "opencode-go", id: "mimo-v2.5-pro" },
-  { provider: "opencode-go", id: "qwen3.7-plus" },
-  { provider: "google", id: "gemini-flash-latest" },
-  { provider: "google", id: "gemini-flash-lite-latest" },
 ];
 
 export default function (pi: ExtensionAPI) {
