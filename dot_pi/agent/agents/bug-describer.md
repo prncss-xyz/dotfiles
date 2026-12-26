@@ -4,7 +4,7 @@ skills: domain-modeling
 systemPromptMode: replace
 async: false
 description: Narrow a bug into a description and failing reproduction
-model: openai-codex/gpt-6.1-codex
+model: openai-codex/gpt-6.2-codex
 thinking: medium
 ---
 

@@ -26,7 +26,7 @@
   ],
   "quietStartup": true,
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "low",
   "disabledCommands": [
     "gather-context-and-clarify"
@@ -65,7 +65,7 @@
         "tools": [
           "mcp:context7"
         ],
-        "model": "openai-codex/gpt-6.1-sol",
+        "model": "openai-codex/gpt-6.2-sol",
         "thinking": "low",
         "skills": [
           "search"
@@ -76,14 +76,14 @@
         "thinking": "max"
       },
       "planner": {
-        "model": "openai-codex/gpt-6.1-sol",
+        "model": "openai-codex/gpt-6.2-sol",
         "thinking": "high"
       },
       "researcher": {
         "tools": [
           "mcp:context7"
         ],
-        "model": "openai-codex/gpt-6.1-sol",
+        "model": "openai-codex/gpt-6.2-sol",
         "thinking": "low",
         "skills": [
           "search"
@@ -100,7 +100,7 @@
           "contact_supervisor",
           "subagent"
         ],
-        "model": "openai-codex/gpt-6.1-sol",
+        "model": "openai-codex/gpt-6.2-sol",
         "thinking": "medium"
       },
       "scout": {
