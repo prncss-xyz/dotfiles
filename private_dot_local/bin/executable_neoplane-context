@@ -1,5 +1,0 @@
-#!/bin/sh
-
-if [ "${NEOPLANE_CTX+x}" = x ]; then
-    printf '%s\n' "$NEOPLANE_CTX"
-fi

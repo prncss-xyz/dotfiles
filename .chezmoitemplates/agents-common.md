@@ -1,6 +1,14 @@
 ## Artifacts Directory
 
-A project's artifacts directory is `~/projects/notes/main/dev/artifacts/<project>`, where `<project>` is the directory directly under `~/projects` that holds the repository (e.g. `dev` for `~/projects/dev/main`).
+A project's artifacts directory is `~/projects/notes/main/dev/artifacts/<project>`, where `<project>` is the first path component below `~/projects`. The checkout is either a subdirectory of the project (`~/projects/dev/main` → `dev`) or the project directory itself (`~/projects/dotfiles` → `dotfiles`).
+
+Your artifacts directory depends on the current branch:
+
+- On `main` or `master`, it is the project's artifacts directory.
+- On any other branch, whether in a worktree or not, run `git config --get-all "branch.$(git branch --show-current).neoterm-artifact-source"`. It prints the path of the file the branch was created from, such as a `task.md` or `plan.md`, and your artifacts directory is the directory containing that file. If it prints nothing or that directory does not exist, use the project's artifacts directory.
+
+Save deliverables for the user, such as plans, reports, screenshots, and reusable scripts, in your artifacts directory.
+Save temporary working files, such as logs, scratchpads, and throwaway scripts, in `/tmp`. Retaining evidence does not make it a user-facing deliverable.
 
 ## Coding Style
 
