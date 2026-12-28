@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh -c 'if [ -r \"$HOME/.local/bin/neomux-context\" ]; then sh \"$HOME/.local/bin/neomux-context\"; else sh \"$HOME/projects/dotfiles/private_dot_local/bin/executable_neomux-context\"; fi'"
+            "command": "sh -c 'if [ -r \"$HOME/.local/bin/neoplane-context\" ]; then sh \"$HOME/.local/bin/neoplane-context\"; else sh \"$HOME/projects/dotfiles/private_dot_local/bin/executable_neoplane-context\"; fi'"
           }
         ]
       }
