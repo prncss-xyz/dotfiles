@@ -1,6 +1,4 @@
 _my_/
-context.md
-plan.md
 .atuin
 .envrc
 ltex.*
@@ -10,6 +8,5 @@ ltex.*
 .vectorcode/
 .nvim.lua
 .a5c/
-.opencode/
-.pi-subagents/
+.opencode/ .pi-subagents/
 node_modules/
