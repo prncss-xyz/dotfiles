@@ -3,3 +3,4 @@
 .local/bin/neoplane-context
 .pi/agent/extensions/neomux-context.ts
 .pi/agent/extensions/neoplane-context.ts
+.pi/agent/models.json

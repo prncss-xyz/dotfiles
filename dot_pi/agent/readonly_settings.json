@@ -22,7 +22,8 @@
     "npm:@observal/pi-insights",
     "npm:@guwidoe/pi-prompt-suggester",
     "npm:@carter-mcalister/pi-auto-name",
-    "npm:@calesennett/pi-codex-usage"
+    "npm:@calesennett/pi-codex-usage",
+    "git:github.com/earendil-works/pi-claude-code"
   ],
   "quietStartup": true,
   "defaultProvider": "openai-codex",
@@ -100,7 +101,7 @@
           "contact_supervisor",
           "subagent"
         ],
-        "model": "openai-codex/gpt-6.2-sol",
+        "model": "claude-code/claude-opus-5-5",
         "thinking": "medium"
       },
       "scout": {
