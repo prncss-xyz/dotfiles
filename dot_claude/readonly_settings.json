@@ -6,6 +6,7 @@
   },
   "autoMemoryEnabled": false,
   "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
     "DISABLE_AUTOUPDATER": "1"
   },
@@ -23,6 +24,8 @@
     ]
   },
   "theme": "auto",
+  "model": "opus",
+  "agentPushNotifEnabled": true,
   "sandbox": {
     "enabled": true,
     "autoAllowBashIfSandboxed": true,

@@ -10,17 +10,17 @@ Your artifacts directory depends on the current branch:
 Save deliverables for the user, such as plans, reports, screenshots, and reusable scripts, in your artifacts directory.
 Save temporary working files, such as logs, scratchpads, and throwaway scripts, in `/tmp`. Retaining evidence does not make it a user-facing deliverable.
 
+## Diagrams
+
+Write explanatory diagrams, such as flows, sequences, state machines, and component relationships, as `mermaid` code blocks, both in documents and in replies. File trees, call trees, and component trees stay plain text.
+
 ## Coding Style
 
 Before changing any code in a repository, read its `CODING_STANDARDS.md` if one exists, and follow it.
 
 Prefer coding assertions over defensive programming.
 
-Except for JSDoc comments, never write comments unless explicitly asked to.
-
-@ts-expect-error is acceptable for testing the typing of a function reject some combinations of arguments.
-
-Never write tests for codepaths that the type system already excludes, such as invalid inputs the signature rejects or states the types make unrepresentable. Do not bypass types with casts or `any` to reach them. Types that must reject some arguments are tested only with `@ts-expect-error`.
+Except for doc comments (JSDoc, docstrings, etc.), never write comments unless explicitly asked to.
 
 When adding new code or tests makes existing code or tests redundant, remove the redundant code or tests as part of the same change. This cleanup is your responsibility and does not require user permission.
 
