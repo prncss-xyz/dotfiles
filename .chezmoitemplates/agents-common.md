@@ -14,6 +14,10 @@ Save temporary working files, such as logs, scratchpads, and throwaway scripts, 
 
 Write explanatory diagrams, such as flows, sequences, state machines, and component relationships, as `mermaid` code blocks, both in documents and in replies. File trees, call trees, and component trees stay plain text.
 
+## Requirements
+
+Before implementing, if a small change to the requirements would make the implementation significantly simpler, use your structured question tool to propose it. If none is available, ask in chat. Explain what would change for the user and what complexity it would remove. Offer the original requirements as an option and keep them unless the user approves the change.
+
 ## Coding Style
 
 Before changing any code in a repository, read its `CODING_STANDARDS.md` if one exists, and follow it.
