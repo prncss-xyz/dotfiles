@@ -19,7 +19,7 @@
   "permissions": {
     "defaultMode": "auto",
     "additionalDirectories": [
-      "~/projects/notes/main/dev/artifacts",
+      "~/projects/artifacts/main",
       "~/projects/skills/main"
     ]
   },

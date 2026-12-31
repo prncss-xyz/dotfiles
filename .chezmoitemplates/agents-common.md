@@ -1,6 +1,6 @@
 ## Artifacts Directory
 
-A project's artifacts directory is `~/projects/notes/main/dev/artifacts/<project>`, where `<project>` is the first path component below `~/projects`. The checkout is either a subdirectory of the project (`~/projects/dev/main` → `dev`) or the project directory itself (`~/projects/dotfiles` → `dotfiles`).
+A project's artifacts directory is `~/projects/artifacts/main/<project>`, where `<project>` is the first path component below `~/projects`. The checkout is either a subdirectory of the project (`~/projects/dev/main` → `dev`) or the project directory itself (`~/projects/dotfiles` → `dotfiles`).
 
 Your artifacts directory depends on the current branch:
 

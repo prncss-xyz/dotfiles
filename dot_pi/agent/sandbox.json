@@ -21,7 +21,7 @@
       "~/.local/share/pnpm",
       "~/.local/state/pnpm",
       "~/.cache/pnpm/",
-      "~/projects/notes/main/dev/artifacts/"
+      "~/projects/artifacts/main/"
     ]
   },
   "network": {

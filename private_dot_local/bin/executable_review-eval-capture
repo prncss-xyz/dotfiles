@@ -69,7 +69,7 @@ base=$(git -C "$toplevel" rev-parse --verify "$base^{commit}")
 head=$(git -C "$toplevel" rev-parse --verify "$head^{commit}")
 [ -z "$tree" ] || tree=$(git -C "$toplevel" rev-parse --verify "$tree^{tree}")
 
-outdir=$HOME/projects/notes/main/dev/artifacts/review-evals/$name
+outdir=$HOME/projects/artifacts/main/review-evals/$name
 mkdir -p "$outdir"
 
 last=$(

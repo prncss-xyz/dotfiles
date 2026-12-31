@@ -16,7 +16,7 @@ config["default_permissions"] = "sandbox"
 filesystem = tomlkit.table()
 for path in [
     "projects/neoplane.nvim/main/.git",
-    "projects/notes/main/dev/artifacts",
+    "projects/artifacts/main",
     "projects/skills/main",
     ".local/share/pnpm",
     ".local/state/pnpm",
