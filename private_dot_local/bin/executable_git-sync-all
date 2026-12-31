@@ -1,13 +1,12 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
-REPOS=(
-  "$HOME/projects/notes/main/"
-  "$HOME/projects/nvim/main/"
-  "$HOME/projects/dotfiles/"
+for repo in \
+  "$HOME/projects/notes/main/" \
+  "$HOME/projects/artifacts/main/" \
+  "$HOME/projects/nvim/main/" \
+  "$HOME/projects/dotfiles/" \
   "$HOME/.password-store/"
-)
-
-for repo in "${REPOS[@]}"; do
+do
   cd "$repo" || continue
   git-sync
 done
