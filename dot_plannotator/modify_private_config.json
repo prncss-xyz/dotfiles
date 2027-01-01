@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+jq --slurp '.[0] // {} | .inboxTool.pi = true'

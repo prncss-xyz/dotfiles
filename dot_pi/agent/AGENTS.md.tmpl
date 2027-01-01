@@ -15,3 +15,5 @@ When launching a subagent, pick the builtin agent matching the task:
 Keep configured models and thinking levels for non-worker roles.
 
 For plan and code reviews, including `plannify` and `implementation`, use the configured `reviewer` model instead of choosing a model by the review skill's weights. If Claude Code reports exhausted credits or subscription quota, use `openai-codex/gpt-6.2-sol` explicitly for the failed review and remaining reviews in that workflow. Keep the same review instructions and evidence, and report the switch. Treat other errors as review failures, not quota exhaustion.
+
+{{ template "plannotator-inbox.md" . }}

@@ -6,10 +6,7 @@
         "--stdio",
         "--port",
         "37373"
-      ],
-      "toolExposure": {
-        "ask_user_questions__ask_user_questions": "direct"
-      }
+      ]
     }
   }
 }

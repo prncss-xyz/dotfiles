@@ -11,7 +11,17 @@
     "DISABLE_AUTOUPDATER": "1"
   },
   "enabledPlugins": {
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "plannotator@plannotator": true,
+    "plannotator-run@plannotator": true
+  },
+  "extraKnownMarketplaces": {
+    "plannotator": {
+      "source": {
+        "source": "github",
+        "repo": "backnotprop/plannotator"
+      }
+    }
   },
   "inputNeededNotifEnabled": true,
   "remoteControlAtStartup": true,

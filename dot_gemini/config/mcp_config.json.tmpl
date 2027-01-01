@@ -44,6 +44,13 @@
     },
     "mdn": {
       "serverUrl": "https://mcp.mdn.mozilla.net/"
+    },
+    "plannotator-inbox": {
+      "command": "{{ .chezmoi.homeDir }}/.local/bin/plannotator",
+      "args": [
+        "inbox",
+        "mcp"
+      ]
     }
   }
 }

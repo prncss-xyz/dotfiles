@@ -1,4 +1,3 @@
-.codex/hooks.json
 .local/bin/neomux-context
 .local/bin/neoplane-context
 .pi/agent/extensions/neomux-context.ts

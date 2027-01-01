@@ -23,6 +23,7 @@
     "npm:@guwidoe/pi-prompt-suggester",
     "npm:@carter-mcalister/pi-auto-name",
     "npm:@calesennett/pi-codex-usage",
+    "npm:@plannotator/pi-extension",
     "git:github.com/earendil-works/pi-claude-code"
   ],
   "quietStartup": true,

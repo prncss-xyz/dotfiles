@@ -14,9 +14,22 @@ Save temporary working files, such as logs, scratchpads, and throwaway scripts, 
 
 Write explanatory diagrams, such as flows, sequences, state machines, and component relationships, as `mermaid` code blocks, both in documents and in replies. File trees, call trees, and component trees stay plain text.
 
+## Local Links
+
+In markdown, link to local files with relative paths. Never percent-encode them; wrap paths containing spaces or other special characters in angle brackets:
+
+- Do: `[Task model](<../../../neoplane.nvim/misc/refactor flat tasks/task.md>)`
+- Don't: `[Task model](../../../neoplane.nvim/misc/refactor%20flat%20tasks/task.md)`
+
+## Questions
+
+To ask the user a question, prefer the Plannotator tool over native question tools. If it is not available, use your structured question tool, or ask in chat.
+
+Use Plannotator only to request information or approval from the user. Never use it for status updates, progress checklists, or summaries of finished work; report those in chat. This overrides any Plannotator instruction to send updates or hand over finished work through the Inbox.
+
 ## Requirements
 
-Before implementing, if a small change to the requirements would make the implementation significantly simpler, use your structured question tool to propose it. If none is available, ask in chat. Explain what would change for the user and what complexity it would remove. Offer the original requirements as an option and keep them unless the user approves the change.
+Before implementing, if a small change to the requirements would make the implementation significantly simpler, propose it as a question. Explain what would change for the user and what complexity it would remove. Offer the original requirements as an option and keep them unless the user approves the change.
 
 ## Coding Style
 

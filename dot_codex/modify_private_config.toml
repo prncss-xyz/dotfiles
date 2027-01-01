@@ -64,12 +64,17 @@ args = ["x", "codemod@latest", "mcp"]
 [mcp_servers.mdn]
 url = "https://mcp.mdn.mozilla.net/"
 
+[mcp_servers.plannotator-inbox]
+command = ""
+args = ["inbox", "mcp"]
+
 [features]
 api_key_model_discovery = true
 auth_elicitation = true
 code_mode_host = true
 mcp_oauth_refresh_coordination = true
 """)
+servers["mcp_servers"]["plannotator-inbox"]["command"] = os.path.join(home, ".local/bin/plannotator")
 config["mcp_servers"] = servers["mcp_servers"]
 config.setdefault("features", tomlkit.table()).update(servers["features"])
 sys.stdout.write(tomlkit.dumps(config))
